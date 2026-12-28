@@ -1,0 +1,10 @@
+<view class="page">
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view wx:elif="{{goods}}">
+    <image class="cover" src="{{goods.images[0]}}" mode="aspectFill" />
+    <view class="title">{{goods.title}}</view>
+    <view class="price">¥{{goods.priceYuan}}</view>
+    <view class="desc">{{goods.description}}</view>
+    <button class="fav-btn" bindtap="toggleFavorite">{{favorited ? '取消收藏' : '收藏'}}</button>
+  </view>
+</view>

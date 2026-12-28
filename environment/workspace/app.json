@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/list/index",
+    "pages/detail/index",
+    "pages/publish/index",
+    "pages/edit/index",
+    "pages/messages/index",
+    "pages/login/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "校园二手",
+    "navigationBarBackgroundColor": "#1b6ef3",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#1b6ef3",
+    "list": [
+      { "pagePath": "pages/list/index", "text": "商城" },
+      { "pagePath": "pages/messages/index", "text": "消息" }
+    ]
+  },
+  "style": "v2"
+}

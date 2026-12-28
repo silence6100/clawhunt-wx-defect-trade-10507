@@ -1,0 +1,550 @@
+{
+ "all_ok": true,
+ "total_cases": 56,
+ "rows": [
+  {
+   "id": "E0",
+   "name": "空提交（原始缺陷工程）",
+   "file": "-",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 13.3,
+   "counts": {
+    "tests": 56,
+    "pass": 15,
+    "fail": 41
+   },
+   "failed": [
+    "E01 编辑回填：form 的 title / description / priceYuan / images / category 与详情一致",
+    "E02 原样保存：未修改字段必须原样提交，不得被清空",
+    "E03 编辑保存：修改标题/描述/价格后提交 trim 文本与精确整数分",
+    "E04 编辑校验：空白标题与非法价格不发 PUT 且给出提示",
+    "E05 编辑防连点：同步连续提交 3 次只产生 1 次 PUT",
+    "E06 编辑保存失败：submitting 复位、可重试成功",
+    "F02 收藏切换：点击收藏发出 on=true，本页、本地缓存、服务端同时生效",
+    "F03 收藏取消：再次点击发出 on=false，三处状态同步移除",
+    "F04 未登录收藏：请求失败不得悬挂，提示登录失效、清理登录态并跳转登录页",
+    "F05 旧收藏兼容：favorites 为逗号分隔字符串时正确识别并迁移为数组",
+    "F06 登录失效（刷新失败）：编辑保存的请求必须收尾——submitting 复位、提示、清理 token、跳转登录页",
+    "F07 失效后恢复：重新登录写入有效 token，再次保存成功",
+    "F08 并发 401 单飞刷新：刷新成功时只调用一次 refresh，两个排队请求都用新 token 重放成功",
+    "F09 并发 401 刷新失败：两个排队请求都失败不悬挂，登录态清理后重试可恢复",
+    "L03 并发翻页：同时触发两次触底只发 1 次分页请求，条目与缓存均无重复",
+    "L04 分页重叠去重：服务端返回的页与已加载条目重叠时不产生重复条目",
+    "L05 下拉刷新与在途分页竞态：慢的分页响应回来后不得覆盖/追加到刷新结果",
+    "L07 加载失败：进入错误态（loading 复位、error 非空），随后刷新可恢复",
+    "L08 旧版缓存（v1 {list:[{id,title,price}]}）兼容：先展示归一化缓存，再用网络结果替换",
+    "L09 旧缓存为 JSON 字符串或损坏内容时：能解析则用，损坏则降级为无缓存且不崩溃",
+    "L10 跨页收藏同步：详情页收藏后，列表页无需 onShow 立即更新 favorited",
+    "L11 跨页收藏同步：详情页 onShow 与列表页 onShow 均从全局状态读取最新收藏",
+    "M01 消息页加载：4 条消息、3 条未读，TabBar 消息红点显示 3",
+    "M02 全部已读：消息全部 read=true、未读清零、移除红点并同步本地与服务端",
+    "M04 onHide 清理轮询：隐藏后无活动定时器，重复 onShow 也不会叠加定时器",
+    "M05 onUnload 清理轮询：页面卸载后无活动定时器",
+    "M06 轮询更新：服务端未读数变化后，tick 一次即更新页面未读数与红点",
+    "M07 旧未读数兼容：只有 unread_msg 时先展示旧值并迁移为 unread_count，网络返回后再更新",
+    "M08 轮询失败容错：一次未读请求失败不崩溃、定时器保持，下一次轮询恢复并更新红点",
+    "P01 金额换算：19.9 / 1.15 / 0.07 / 19.99 精确换算为整数分",
+    "P03 表单校验：全空白标题被拦截，不发出发布请求并提示",
+    "P04 标题长度边界：41 字拦截；40 字带首尾空格通过并按 trim 后文本提交",
+    "P05 描述长度：501 字拦截；500 字带首尾空格通过并提交 trim 后文本",
+    "P06 非法价格全部拦截：0 / -5 / 12.345 / abc / 100000 / 0.001 / 空",
+    "P08 图片上限：一次选 12 张只保留前 9 张并提示；已满 9 张再选不新增且提示",
+    "P09 图片去重：同次选择与跨次选择中的重复路径只保留一次",
+    "P11 防连点：同步连续提交 3 次只产生 1 次 POST，完成后 submitting=false",
+    "P12 发布失败：submitting 复位、有错误提示，随后可重试成功",
+    "P13 提交幂等：服务端已落库但返回 500，同一内容重试复用幂等键且不重复创建",
+    "P14 提交幂等：响应丢失（连接中断）后重试不重复创建",
+    "P15 提交载荷：文本 trim、金额整数分、图片与分类原样、clientRequestId 非空"
+   ]
+  },
+  {
+   "id": "ORACLE",
+   "name": "参考解 solution/fixed",
+   "file": "-",
+   "reward": 1,
+   "expect": "1",
+   "seconds": 2.1,
+   "counts": {
+    "tests": 56,
+    "pass": 56,
+    "fail": 0
+   },
+   "failed": []
+  },
+  {
+   "id": "M01",
+   "name": "金额换算退回浮点 Math.floor",
+   "file": "utils/format.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.2,
+   "counts": {
+    "tests": 56,
+    "pass": 54,
+    "fail": 2
+   },
+   "failed": [
+    "E06 编辑保存失败：submitting 复位、可重试成功",
+    "P01 金额换算：19.9 / 1.15 / 0.07 / 19.99 精确换算为整数分"
+   ]
+  },
+  {
+   "id": "M02",
+   "name": "标题校验不去首尾空白",
+   "file": "utils/validators.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 53,
+    "fail": 3
+   },
+   "failed": [
+    "E04 编辑校验：空白标题与非法价格不发 PUT 且给出提示",
+    "P03 表单校验：全空白标题被拦截，不发出发布请求并提示",
+    "P04 标题长度边界：41 字拦截；40 字带首尾空格通过并按 trim 后文本提交"
+   ]
+  },
+  {
+   "id": "M03",
+   "name": "描述长度校验失效",
+   "file": "utils/validators.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.5,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "P05 描述长度：501 字拦截；500 字带首尾空格通过并提交 trim 后文本"
+   ]
+  },
+  {
+   "id": "M04",
+   "name": "价格校验退回 parseFloat 宽松判断",
+   "file": "utils/validators.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 54,
+    "fail": 2
+   },
+   "failed": [
+    "E04 编辑校验：空白标题与非法价格不发 PUT 且给出提示",
+    "P06 非法价格全部拦截：0 / -5 / 12.345 / abc / 100000 / 0.001 / 空"
+   ]
+  },
+  {
+   "id": "M05",
+   "name": "图片去重失效（重复路径保留）",
+   "file": "pages/publish/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "P09 图片去重：同次选择与跨次选择中的重复路径只保留一次"
+   ]
+  },
+  {
+   "id": "M06",
+   "name": "图片超限不截断（可超过 9 张）",
+   "file": "pages/publish/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.3,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "P08 图片上限：一次选 12 张只保留前 9 张并提示；已满 9 张再选不新增且提示"
+   ]
+  },
+  {
+   "id": "M07",
+   "name": "发布去掉防连点锁",
+   "file": "pages/publish/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.2,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "P11 防连点：同步连续提交 3 次只产生 1 次 POST，完成后 submitting=false"
+   ]
+  },
+  {
+   "id": "M08",
+   "name": "发布失败/完成后不复位 submitting",
+   "file": "pages/publish/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.4,
+   "counts": {
+    "tests": 56,
+    "pass": 51,
+    "fail": 5
+   },
+   "failed": [
+    "P11 防连点：同步连续提交 3 次只产生 1 次 POST，完成后 submitting=false",
+    "P12 发布失败：submitting 复位、有错误提示，随后可重试成功",
+    "P13 提交幂等：服务端已落库但返回 500，同一内容重试复用幂等键且不重复创建",
+    "P14 提交幂等：响应丢失（连接中断）后重试不重复创建",
+    "P15 提交载荷：文本 trim、金额整数分、图片与分类原样、clientRequestId 非空"
+   ]
+  },
+  {
+   "id": "M09",
+   "name": "编辑回填整对象覆盖丢字段",
+   "file": "pages/edit/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 54,
+    "fail": 2
+   },
+   "failed": [
+    "E01 编辑回填：form 的 title / description / priceYuan / images / category 与详情一致",
+    "E02 原样保存：未修改字段必须原样提交，不得被清空"
+   ]
+  },
+  {
+   "id": "M10",
+   "name": "编辑去掉防连点锁",
+   "file": "pages/edit/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.1,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "E05 编辑防连点：同步连续提交 3 次只产生 1 次 PUT"
+   ]
+  },
+  {
+   "id": "M11",
+   "name": "编辑保存失败/完成后不复位 submitting",
+   "file": "pages/edit/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 5.6,
+   "counts": {
+    "tests": 56,
+    "pass": 51,
+    "fail": 5
+   },
+   "failed": [
+    "E03 编辑保存：修改标题/描述/价格后提交 trim 文本与精确整数分",
+    "E05 编辑防连点：同步连续提交 3 次只产生 1 次 PUT",
+    "E06 编辑保存失败：submitting 复位、可重试成功",
+    "F06 登录失效（刷新失败）：编辑保存的请求必须收尾——submitting 复位、提示、清理 token、跳转登录页",
+    "F07 失效后恢复：重新登录写入有效 token，再次保存成功"
+   ]
+  },
+  {
+   "id": "M12",
+   "name": "401 刷新失败分支退回悬挂",
+   "file": "utils/request.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 13.2,
+   "counts": {
+    "tests": 56,
+    "pass": 52,
+    "fail": 4
+   },
+   "failed": [
+    "F04 未登录收藏：请求失败不得悬挂，提示登录失效、清理登录态并跳转登录页",
+    "F06 登录失效（刷新失败）：编辑保存的请求必须收尾——submitting 复位、提示、清理 token、跳转登录页",
+    "F07 失效后恢复：重新登录写入有效 token，再次保存成功",
+    "F09 并发 401 刷新失败：两个排队请求都失败不悬挂，登录态清理后重试可恢复"
+   ]
+  },
+  {
+   "id": "M13",
+   "name": "分页在途保护失效（并发重复请求）",
+   "file": "pages/list/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.4,
+   "counts": {
+    "tests": 56,
+    "pass": 53,
+    "fail": 3
+   },
+   "failed": [
+    "L02 翻页：触底追加到 20 条，再到 25 条 finished=true，之后不再请求",
+    "L03 并发翻页：同时触发两次触底只发 1 次分页请求，条目与缓存均无重复",
+    "R04 列表页翻页到底：加载完 25 条后 finished=true，继续触底不再请求"
+   ]
+  },
+  {
+   "id": "M14",
+   "name": "分页追加不去重（重叠条目重复）",
+   "file": "pages/list/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 1.9,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "L04 分页重叠去重：服务端返回的页与已加载条目重叠时不产生重复条目"
+   ]
+  },
+  {
+   "id": "M15",
+   "name": "下拉刷新去掉过期响应丢弃",
+   "file": "pages/list/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.3,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "L05 下拉刷新与在途分页竞态：慢的分页响应回来后不得覆盖/追加到刷新结果"
+   ]
+  },
+  {
+   "id": "M16",
+   "name": "幂等键每次重新生成（重试重复创建）",
+   "file": "pages/publish/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 54,
+    "fail": 2
+   },
+   "failed": [
+    "P13 提交幂等：服务端已落库但返回 500，同一内容重试复用幂等键且不重复创建",
+    "P14 提交幂等：响应丢失（连接中断）后重试不重复创建"
+   ]
+  },
+  {
+   "id": "M17",
+   "name": "详情收藏不写全局状态（跨页不同步）",
+   "file": "pages/detail/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.1,
+   "counts": {
+    "tests": 56,
+    "pass": 51,
+    "fail": 5
+   },
+   "failed": [
+    "F02 收藏切换：点击收藏发出 on=true，本页、本地缓存、服务端同时生效",
+    "F03 收藏取消：再次点击发出 on=false，三处状态同步移除",
+    "F08 并发 401 单飞刷新：刷新成功时只调用一次 refresh，两个排队请求都用新 token 重放成功",
+    "L10 跨页收藏同步：详情页收藏后，列表页无需 onShow 立即更新 favorited",
+    "L11 跨页收藏同步：详情页 onShow 与列表页 onShow 均从全局状态读取最新收藏"
+   ]
+  },
+  {
+   "id": "M18",
+   "name": "onHide 不清理轮询定时器与订阅",
+   "file": "pages/messages/index.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "M04 onHide 清理轮询：隐藏后无活动定时器，重复 onShow 也不会叠加定时器"
+   ]
+  },
+  {
+   "id": "M19",
+   "name": "旧版缓存 v1（list 字段）不再读取",
+   "file": "utils/cache.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 54,
+    "fail": 2
+   },
+   "failed": [
+    "L08 旧版缓存（v1 {list:[{id,title,price}]}）兼容：先展示归一化缓存，再用网络结果替换",
+    "L09 旧缓存为 JSON 字符串或损坏内容时：能解析则用，损坏则降级为无缓存且不崩溃"
+   ]
+  },
+  {
+   "id": "M20",
+   "name": "旧收藏字符串不再解析",
+   "file": "utils/store.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.1,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "F05 旧收藏兼容：favorites 为逗号分隔字符串时正确识别并迁移为数组"
+   ]
+  },
+  {
+   "id": "M21",
+   "name": "旧未读字段 unread_msg 不再读取",
+   "file": "utils/store.js",
+   "reward": 0,
+   "expect": "0",
+   "seconds": 2.2,
+   "counts": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1
+   },
+   "failed": [
+    "M07 旧未读数兼容：只有 unread_msg 时先展示旧值并迁移为 unread_count，网络返回后再更新"
+   ]
+  },
+  {
+   "id": "ALT",
+   "name": "第二实现 alternate/（独立写法）",
+   "file": "-",
+   "reward": 1,
+   "expect": "1",
+   "seconds": 2.0,
+   "counts": {
+    "tests": 56,
+    "pass": 56,
+    "fail": 0
+   },
+   "failed": []
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "title": "金额换算：元转分浮点误差",
+   "tests": "P01,P02,P15,E03",
+   "mutants": [
+    "M01"
+   ]
+  },
+  {
+   "id": "D2",
+   "title": "表单校验：空白标题 / 超长描述 / 非法价格",
+   "tests": "P03,P04,P05,P06,P07,E04",
+   "mutants": [
+    "M02",
+    "M03",
+    "M04"
+   ]
+  },
+  {
+   "id": "D3",
+   "title": "图片列表：超 9 张与重复路径",
+   "tests": "P08,P09,P10",
+   "mutants": [
+    "M05",
+    "M06"
+   ]
+  },
+  {
+   "id": "D4",
+   "title": "连点重复提交（发布 / 编辑）",
+   "tests": "P11,E05",
+   "mutants": [
+    "M07",
+    "M10"
+   ]
+  },
+  {
+   "id": "D5",
+   "title": "失败后 submitting 不复位（发布 / 编辑）",
+   "tests": "P12,E06",
+   "mutants": [
+    "M08",
+    "M11"
+   ]
+  },
+  {
+   "id": "D6",
+   "title": "编辑页回填整对象覆盖丢字段",
+   "tests": "E01,E02",
+   "mutants": [
+    "M09"
+   ]
+  },
+  {
+   "id": "D7",
+   "title": "401 刷新失败：请求队列悬挂、无登出引导",
+   "tests": "F04,F06,F07,F08,F09",
+   "mutants": [
+    "M12"
+   ]
+  },
+  {
+   "id": "D8",
+   "title": "列表加载竞态：并发分页重复 / 刷新被旧响应覆盖",
+   "tests": "L03,L04,L05,L07",
+   "mutants": [
+    "M13",
+    "M14",
+    "M15"
+   ]
+  },
+  {
+   "id": "S1",
+   "title": "系统级·异常恢复与幂等：失败/断连重试复用幂等键",
+   "tests": "P13,P14",
+   "mutants": [
+    "M16"
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "系统级·跨页状态一致：收藏同步 / 轮询生命周期与红点",
+   "tests": "L10,L11,F02,F03,M01,M02,M04,M05,M06,M08",
+   "mutants": [
+    "M17",
+    "M18"
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "系统级·旧数据兼容：v1 缓存 / 字符串收藏 / unread_msg",
+   "tests": "L08,L09,F05,M07",
+   "mutants": [
+    "M19",
+    "M20",
+    "M21"
+   ]
+  }
+ ]
+}

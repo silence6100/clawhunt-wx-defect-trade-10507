@@ -1,0 +1,5 @@
+<view class="page">
+  <input class="input" placeholder="账号" data-field="username" bindinput="onInput" />
+  <input class="input" password placeholder="密码" data-field="password" bindinput="onInput" />
+  <button class="submit" loading="{{submitting}}" bindtap="login">登录</button>
+</view>

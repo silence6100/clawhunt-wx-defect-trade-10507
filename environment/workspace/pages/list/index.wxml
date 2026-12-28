@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="search-bar" bindtap="onPullDownRefresh">下拉刷新</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view class="goods-item" wx:for="{{items}}" wx:key="id">
+    <image class="cover" src="{{item.images[0]}}" mode="aspectFill" />
+    <view class="meta">
+      <view class="title">{{item.title}}</view>
+      <view class="price">¥{{item.priceYuan}}</view>
+      <view class="fav">{{item.favorited ? '已收藏' : '收藏'}}</view>
+    </view>
+  </view>
+  <view wx:if="{{loading}}" class="tip">加载中...</view>
+  <view wx:elif="{{finished}}" class="tip">没有更多了</view>
+</view>

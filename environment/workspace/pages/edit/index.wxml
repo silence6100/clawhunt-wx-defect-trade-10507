@@ -1,0 +1,10 @@
+<view class="page">
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <input class="input" placeholder="标题（1-40 字）" value="{{form.title}}" data-field="title" bindinput="onInput" />
+  <textarea class="textarea" placeholder="描述（最多 500 字）" value="{{form.description}}" data-field="description" bindinput="onInput" />
+  <input class="input" type="digit" placeholder="价格（元）" value="{{form.priceYuan}}" data-field="priceYuan" bindinput="onInput" />
+  <view class="categories">
+    <view wx:for="{{categories}}" wx:key="*this" class="cat {{form.category === item ? 'active' : ''}}" data-category="{{item}}" bindtap="selectCategory">{{item}}</view>
+  </view>
+  <button class="submit" loading="{{submitting}}" disabled="{{!loaded}}" bindtap="submit">保存</button>
+</view>
